@@ -1,0 +1,13 @@
+#!/bin/sh
+#PBS -N BMD-Experiment-4-Test
+#PBS -q gpu_1
+#PBS -P YOUR_PROJECT
+#PBS -l select=1:ncpus=9:ngpus=1
+#PBS -l walltime=00:20:00
+#PBS -o jobs/outputs/stdoutput_BMD-Experiment-4-Test.out
+#PBS -e jobs/outputs/stderror_BMD-Experiment-4-Test.err
+#PBS -m abe -M your.email@example.com
+
+cd $PBS_O_WORKDIR
+
+python3 run.py --exp 4 --sub_exp -1 --test
